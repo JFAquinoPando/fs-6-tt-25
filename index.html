@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06.01 // 01:00 HS — REYES MAGOS EN PARAGUAY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Archivo Black"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+          colors: {
+            asphalt: '#0B0B0B',
+            concrete: '#ECE8DF',
+            hazard: '#FFE600',
+            pyred: '#FF2A1F',
+            pyblue: '#0047FF',
+          },
+          boxShadow: {
+            brutal: '6px 6px 0px 0px #0B0B0B',
+            'brutal-yellow': '6px 6px 0px 0px #FFE600',
+            'brutal-red': '6px 6px 0px 0px #FF2A1F',
+            'brutal-white': '6px 6px 0px 0px #ECE8DF',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      border-radius: 0 !important;
+    }
+
+    body {
+      background-color: #0b0b0b;
+      color: #ece8df;
+      font-family: 'IBM Plex Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    /* Subtle raw noise texture */
+    .noise-overlay {
+      background-image: radial-gradient(rgba(236, 232, 223, 0.08) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    /* Marquee animation */
+    @keyframes ticker {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: ticker 22s linear infinite;
+    }
+
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+
+    /* Raw custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0b0b;
+      border-left: 2px solid #ece8df;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ffe600;
+      border: 2px solid #0b0b0b;
+    }
+  </style>
+</head>
+<body class="noise-overlay min-h-screen selection:bg-hazard selection:text-asphalt">
+  <!-- TOP SYSTEM BAR -->
+  <header class="sticky top-0 z-50 border-b-4 border-concrete bg-asphalt">
+    <div class="flex flex-wrap items-center justify-between px-4 py-2 text-xs font-bold uppercase tracking-widest">
+      <div class="flex items-center gap-3">
+        <span class="inline-block h-3 w-3 bg-pyred animate-pulse"></span>
+        <span>OPERATIVO_REYES_PY // 06 DE ENERO</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="hidden sm:inline text-hazard">HORA CERO: 01:00 HS</span>
+        <span class="border-2 border-concrete px-2 py-0.5 bg-concrete text-asphalt">ASUNCIÓN / GRAN ASUNCIÓN</span>
+      </div>
+    </div>
+
+    <!-- TICKER TAPE -->
+    <div class="overflow-hidden border-t-2 border-concrete bg-hazard text-asphalt py-1.5 font-bold text-xs uppercase tracking-wider">
+      <div class="animate-ticker">
+        <span class="mx-6">/// 06 DE ENERO 01:00 HS: SALIMOS A COMPRAR LOS REGALOS</span>
+        <span class="mx-6">/// PASTO Y AGUA EN LA VEREDA</span>
+        <span class="mx-6">/// AV. EUSEBIO AYALA COLAPSADA</span>
+        <span class="mx-6">/// MERCADO 4 ABIERTO HASTA QUE AMANEZCA</span>
+        <span class="mx-6">/// NO TE OLVIDES DE ESCONDER LAS BOLSAS</span>
+        <span class="mx-6">/// 06 DE ENERO 01:00 HS: SALIMOS A COMPRAR LOS REGALOS</span>
+        <span class="mx-6">/// PASTO Y AGUA EN LA VEREDA</span>
+        <span class="mx-6">/// AV. EUSEBIO AYALA COLAPSADA</span>
+        <span class="mx-6">/// MERCADO 4 ABIERTO HASTA QUE AMANEZCA</span>
+        <span class="mx-6">/// NO TE OLVIDES DE ESCONDER LAS BOLSAS</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="border-b-4 border-concrete">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Hero Block -->
+        <div class="lg:col-span-8 p-6 sm:p-10 lg:p-14 border-b-4 lg:border-b-0 lg:border-r-4 border-concrete flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 border-2 border-hazard bg-asphalt px-3 py-1 text-xs font-bold uppercase text-hazard mb-6">
+              <span>[ PROTOCOLO NOCTURNO ]</span>
+              <span>//</span>
+              <span>30°C DE MADRUGADA</span>
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-7xl xl:text-8xl uppercase leading-[0.88] tracking-tight text-concrete">
+              06 DE ENERO.<br />
+              <span class="bg-hazard text-asphalt px-2 inline-block mt-2">01:00 HS.</span><br />
+              <span class="text-pyred">SE SALE A COMPRAR.</span>
+            </h1>
+
+            <p class="mt-8 max-w-2xl text-base sm:text-lg leading-relaxed text-concrete/90">
+              En Paraguay los Reyes Magos no llegan en silencio desde el desierto: llegan en auto por
+              <strong class="text-hazard underline decoration-2">Eusebio Ayala</strong> a la una de la madrugada,
+              esquivando puestos de juguetes, comprando con la fresca de 30 grados y rogando que los chicos sigan dormidos.
+            </p>
+          </div>
+
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a
+              href="#puntos-de-compra"
+              class="border-2 border-concrete bg-hazard text-asphalt font-display uppercase text-sm sm:text-base px-6 py-4 shadow-brutal-white hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+            >
+              VER PUNTOS DE COMPRA →
+            </a>
+            <a
+              href="#checklist"
+              class="border-2 border-concrete bg-asphalt text-concrete font-bold uppercase text-sm sm:text-base px-6 py-4 hover:bg-concrete hover:text-asphalt transition-colors"
+            >
+              CHECKLIST DE MADRUGADA
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Block: Live Countdown & Telemetry -->
+        <div class="lg:col-span-4 bg-concrete text-asphalt p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b-2 border-asphalt pb-3 mb-6">
+              <span class="text-xs font-bold uppercase tracking-widest">CUENTA REGRESIVA // HORA CERO</span>
+              <span class="text-xs font-bold bg-asphalt text-hazard px-2 py-0.5">PYT (UTC-3)</span>
+            </div>
+
+            <div class="text-xs uppercase font-bold mb-2">PRÓXIMA SALIDA: 06 ENE — 01:00:00</div>
+            <div id="countdown" class="grid grid-cols-4 gap-2 text-center my-4">
+              <div class="border-2 border-asphalt bg-asphalt text-concrete p-3">
+                <div id="cd-days" class="font-display text-3xl sm:text-4xl text-hazard">00</div>
+                <div class="text-[10px] uppercase mt-1">DÍAS</div>
+              </div>
+              <div class="border-2 border-asphalt bg-asphalt text-concrete p-3">
+                <div id="cd-hours" class="font-display text-3xl sm:text-4xl text-hazard">00</div>
+                <div class="text-[10px] uppercase mt-1">HRS</div>
+              </div>
+              <div class="border-2 border-asphalt bg-asphalt text-concrete p-3">
+                <div id="cd-mins" class="font-display text-3xl sm:text-4xl text-hazard">00</div>
+                <div class="text-[10px] uppercase mt-1">MIN</div>
+              </div>
+              <div class="border-2 border-asphalt bg-asphalt text-concrete p-3">
+                <div id="cd-secs" class="font-display text-3xl sm:text-4xl text-pyred">00</div>
+                <div class="text-[10px] uppercase mt-1">SEG</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Raw Data Box -->
+          <div class="mt-6 border-2 border-asphalt p-4 bg-hazard">
+            <div class="text-xs font-bold uppercase border-b-2 border-asphalt pb-2 mb-3">
+              ESTADO DEL OPERATIVO
+            </div>
+            <ul class="space-y-2 text-xs font-bold">
+              <li class="flex justify-between">
+                <span>TRÁFICO EUSEBIO AYALA:</span>
+                <span class="bg-asphalt text-pyred px-1.5">CRÍTICO</span>
+              </li>
+              <li class="flex justify-between">
+                <span>PASTO EN LA VEREDA:</span>
+                <span>OBLIGATORIO</span>
+              </li>
+              <li class="flex justify-between">
+                <span>NIVEL DE SUEÑO:</span>
+                <span>TERERÉ / CAFÉ</span>
+              </li>
+              <li class="flex justify-between">
+                <span>EXCUSA SI TE VEN:</span>
+                <span>"FUI AL SÚPER"</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE THREE KINGS: PARAGUAY EDITION -->
+    <section class="border-b-4 border-concrete">
+      <div class="border-b-4 border-concrete px-6 py-4 bg-pyblue text-concrete flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-display text-2xl sm:text-3xl uppercase tracking-tight">
+          01 // LOS TRES REYES EN MODO PARAGUAY
+        </h2>
+        <span class="text-xs font-bold uppercase border-2 border-concrete px-2 py-1 bg-asphalt">
+          SIN CAMELLOS // CON BAÚL LLENO
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        <!-- Melchor -->
+        <article class="p-6 sm:p-8 border-b-4 md:border-b-0 md:border-r-4 border-concrete flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-4xl text-hazard">01</span>
+              <span class="text-xs font-bold border border-concrete px-2 py-0.5 uppercase">AV. EUSEBIO AYALA</span>
+            </div>
+            <h3 class="font-display text-2xl uppercase mb-3">MELCHOR</h3>
+            <p class="text-sm leading-relaxed text-concrete/85">
+              El que maneja. Sale a las 00:45 con la lista exacta en WhatsApp, busca estacionamiento a cuatro cuadras
+              y negocia el precio de la bicicleta como si fuera el último día del mundo.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t-2 border-concrete/30 text-xs uppercase font-bold text-hazard">
+            OFRENDA: ORO // EFECTIVO + TRANSFERENCIA
+          </div>
+        </article>
+
+        <!-- Gaspar -->
+        <article class="p-6 sm:p-8 border-b-4 md:border-b-0 md:border-r-4 border-concrete flex flex-col justify-between bg-concrete text-asphalt">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-4xl text-pyred">02</span>
+              <span class="text-xs font-bold border-2 border-asphalt px-2 py-0.5 uppercase">MERCADO 4</span>
+            </div>
+            <h3 class="font-display text-2xl uppercase mb-3">GASPAR</h3>
+            <p class="text-sm leading-relaxed font-medium">
+              El que se mete por los pasillos de Pettirossi a la 01:20 hs buscando el juguete exacto que pidieron en
+              la carta. Sabe qué puesto tiene pilas AA incluidas y cuál no.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t-2 border-asphalt text-xs uppercase font-bold">
+            OFRENDA: INCIENSO // PAPEL DE REGALO + CINTA
+          </div>
+        </article>
+
+        <!-- Baltasar -->
+        <article class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-display text-4xl text-pyblue">03</span>
+              <span class="text-xs font-bold border border-concrete px-2 py-0.5 uppercase">RETORNO 03:00 HS</span>
+            </div>
+            <h3 class="font-display text-2xl uppercase mb-3">BALTASAR</h3>
+            <p class="text-sm leading-relaxed text-concrete/85">
+              El estratega sigiloso. Entra las bolsas sin hacer ruido, tira un poco del agua del plato de los
+              camellos, pisotea el pasto para simular pezuñas y deja los regalos al lado de los zapatitos.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t-2 border-concrete/30 text-xs uppercase font-bold text-pyred">
+            OFRENDA: MIRRA // SILENCIO ABSOLUTO EN EL PASILLO
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MAPA DE GUERRA: PUNTOS DE COMPRA -->
+    <section id="puntos-de-compra" class="border-b-4 border-concrete">
+      <div class="border-b-4 border-concrete px-6 py-4 bg-asphalt flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-hazard">
+          02 // ZONAS CALIENTES — 01:00 AM
+        </h2>
+        <span class="text-xs font-bold uppercase text-concrete/70">
+          HORARIO REAL DE COMPRA: 00:30 A 03:30 HS
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+        <div class="p-6 border-b-4 lg:border-b-0 md:border-r-4 border-concrete hover:bg-hazard hover:text-asphalt transition-colors group">
+          <div class="text-xs font-bold uppercase mb-2 opacity-75">ZONA 01 // ASUNCIÓN</div>
+          <h3 class="font-display text-xl uppercase mb-3">AV. EUSEBIO AYALA</h3>
+          <p class="text-xs leading-relaxed mb-4">
+            KM 4 hasta Choferes del Chaco. Veredas tomadas por mesas con pelotas, muñecas, patinetas y luces LED.
+          </p>
+          <div class="text-xs font-bold uppercase border-t-2 border-current pt-2">
+            ESTADO: 100% DESPIERTO
+          </div>
+        </div>
+
+        <div class="p-6 border-b-4 lg:border-b-0 lg:border-r-4 border-concrete hover:bg-hazard hover:text-asphalt transition-colors group">
+          <div class="text-xs font-bold uppercase mb-2 opacity-75">ZONA 02 // ASUNCIÓN</div>
+          <h3 class="font-display text-xl uppercase mb-3">MERCADO 4 / PETTIROSSI</h3>
+          <p class="text-xs leading-relaxed mb-4">
+            La capital de la madrugada. Si no conseguís acá a la 01:30 hs, no existe en el país. Traé cambio chico.
+          </p>
+          <div class="text-xs font-bold uppercase border-t-2 border-current pt-2">
+            ESTADO: CAOS ORGANIZADO
+          </div>
+        </div>
+
+        <div class="p-6 border-b-4 md:border-b-0 md:border-r-4 border-concrete hover:bg-hazard hover:text-asphalt transition-colors group">
+          <div class="text-xs font-bold uppercase mb-2 opacity-75">ZONA 03 // CENTRAL</div>
+          <h3 class="font-display text-xl uppercase mb-3">SAN LORENZO CENTRO</h3>
+          <p class="text-xs leading-relaxed mb-4">
+            Julia Miranda Cueto y alrededores. Puestos improvisados bajo los faroles, filas de autos con balizas puestas.
+          </p>
+          <div class="text-xs font-bold uppercase border-t-2 border-current pt-2">
+            ESTADO: MOVIMIENTO FULL
+          </div>
+        </div>
+
+        <div class="p-6 hover:bg-hazard hover:text-asphalt transition-colors group">
+          <div class="text-xs font-bold uppercase mb-2 opacity-75">ZONA 04 // CENTRAL</div>
+          <h3 class="font-display text-xl uppercase mb-3">LUQUE / CAPIATÁ</h3>
+          <p class="text-xs leading-relaxed mb-4">
+            Rutas iluminadas, ferias barriales y jugueterías que abren la persiana especialmente para los padres trasnochados.
+          </p>
+          <div class="text-xs font-bold uppercase border-t-2 border-current pt-2">
+            ESTADO: GUARDIA NOCTURNA
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CHECKLIST & TIMELINE -->
+    <section id="checklist" class="border-b-4 border-concrete">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Interactive Checklist -->
+        <div class="lg:col-span-6 p-6 sm:p-10 border-b-4 lg:border-b-0 lg:border-r-4 border-concrete bg-concrete text-asphalt">
+          <div class="flex items-center justify-between border-b-4 border-asphalt pb-4 mb-6">
+            <h2 class="font-display text-2xl sm:text-3xl uppercase">
+              03 // CHECKLIST 01:00 HS
+            </h2>
+            <span id="progress-badge" class="bg-asphalt text-hazard font-bold text-xs px-3 py-1.5">
+              0 / 5 LISTO
+            </span>
+          </div>
+
+          <div id="checklist-items" class="space-y-3">
+            <label class="flex items-start gap-4 border-2 border-asphalt bg-white p-4 cursor-pointer shadow-brutal hover:bg-hazard transition-colors">
+              <input type="checkbox" class="checklist-box mt-1 h-5 w-5 accent-asphalt cursor-pointer" />
+              <div>
+                <div class="font-bold text-sm uppercase">1. Cortar pasto y cargar el plato con agua</div>
+                <div class="text-xs opacity-75 mt-0.5">Si no hay pasto en la vereda o en la sala, los camellos siguen de largo.</div>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-4 border-2 border-asphalt bg-white p-4 cursor-pointer shadow-brutal hover:bg-hazard transition-colors">
+              <input type="checkbox" class="checklist-box mt-1 h-5 w-5 accent-asphalt cursor-pointer" />
+              <div>
+                <div class="font-bold text-sm uppercase">2. Verificar que los zapatitos estén alineados</div>
+                <div class="text-xs opacity-75 mt-0.5">Limpios o embarrados, pero con la carta doblada adentro.</div>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-4 border-2 border-asphalt bg-white p-4 cursor-pointer shadow-brutal hover:bg-hazard transition-colors">
+              <input type="checkbox" class="checklist-box mt-1 h-5 w-5 accent-asphalt cursor-pointer" />
+              <div>
+                <div class="font-bold text-sm uppercase">3. Esperar el silencio total (00:55 hs)</div>
+                <div class="text-xs opacity-75 mt-0.5">Confirmar que ningún chico está fingiendo dormir.</div>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-4 border-2 border-asphalt bg-white p-4 cursor-pointer shadow-brutal hover:bg-hazard transition-colors">
+              <input type="checkbox" class="checklist-box mt-1 h-5 w-5 accent-asphalt cursor-pointer" />
+              <div>
+                <div class="font-bold text-sm uppercase">4. Salir a la 01:00 hs con efectivo y QR</div>
+                <div class="text-xs opacity-75 mt-0.5">En la vereda no siempre hay señal; llevá billetes por si acaso.</div>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-4 border-2 border-asphalt bg-white p-4 cursor-pointer shadow-brutal hover:bg-hazard transition-colors">
+              <input type="checkbox" class="checklist-box mt-1 h-5 w-5 accent-asphalt cursor-pointer" />
+              <div>
+                <div class="font-bold text-sm uppercase">5. Vaciar el agua y morder el pasto al volver</div>
+                <div class="text-xs opacity-75 mt-0.5">Evidencia forense clave para cuando se despierten a las 06:30 hs.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Raw Timeline -->
+        <div class="lg:col-span-6 p-6 sm:p-10 bg-asphalt text-concrete flex flex-col justify-between">
+          <div>
+            <div class="border-b-4 border-concrete pb-4 mb-6 flex items-center justify-between">
+              <h2 class="font-display text-2xl sm:text-3xl uppercase text-hazard">
+                04 // CRONOLOGÍA REAL
+              </h2>
+              <span class="text-xs font-bold uppercase text-pyred">[ EN VIVO ]</span>
+            </div>
+
+            <div class="space-y-6">
+              <div class="border-l-4 border-hazard pl-4">
+                <div class="text-xs font-bold text-hazard">22:30 HS — 05 DE ENERO</div>
+                <div class="font-bold uppercase text-base mt-1">PASTO, AGUA Y ZAPATITOS</div>
+                <p class="text-xs text-concrete/75 mt-1">
+                  Los chicos arman el altar en el corredor. Negociación difícil para que se vayan a dormir temprano.
+                </p>
+              </div>
+
+              <div class="border-l-4 border-pyred pl-4">
+                <div class="text-xs font-bold text-pyred">01:00 HS — 06 DE ENERO</div>
+                <div class="font-bold uppercase text-base mt-1">ARRANCA EL OPERATIVO</div>
+                <p class="text-xs text-concrete/75 mt-1">
+                  Portón abierto despacio. Motor en marcha. Rumbo a Eusebio Ayala o al centro más cercano.
+                </p>
+              </div>
+
+              <div class="border-l-4 border-concrete pl-4">
+                <div class="text-xs font-bold text-concrete">02:15 HS — 06 DE ENERO</div>
+                <div class="font-bold uppercase text-base mt-1">ENVOLTORIO EN EL BAÚL</div>
+                <p class="text-xs text-concrete/75 mt-1">
+                  "¿Tenés papel?" — "Sí, compré ahí en la esquina." Se envuelve todo a las apuradas con luz del celular.
+                </p>
+              </div>
+
+              <div class="border-l-4 border-pyblue pl-4">
+                <div class="text-xs font-bold text-pyblue">06:45 HS — 06 DE ENERO</div>
+                <div class="font-bold uppercase text-base mt-1">GRITOS EN LA SALA</div>
+                <p class="text-xs text-concrete/75 mt-1">
+                  "¡VINIERON LOS REYES! ¡MIRÁ, COMIERON TODO EL PASTO!" Misión cumplida. Vos dormiste 3 horas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 border-2 border-hazard p-4 text-xs uppercase flex flex-wrap items-center justify-between gap-2">
+            <span>TRADICIÓN PARAGUAYA // SIN FILTROS</span>
+            <span class="bg-hazard text-asphalt px-2 py-0.5 font-bold">MADRUGADA 100% REAL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-asphalt text-concrete px-6 py-8">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b-2 border-concrete/20 pb-6">
+      <div>
+        <div class="font-display text-xl uppercase">REYES_PY // 06.01 — 01:00 HS</div>
+        <div class="text-xs text-concrete/60 mt-1">
+          HECHO CON TAILWIND CDN // ESTÉTICA BRUTALIST / RAW
+        </div>
+      </div>
+      <div class="text-xs font-bold uppercase bg-pyred text-concrete px-3 py-2 border-2 border-concrete">
+        SI COMPRASTE A LAS 01:00 AM, SOS DE LOS NUESTROS
+      </div>
+    </div>
+    <div class="pt-4 text-[11px] uppercase text-concrete/50 flex flex-wrap justify-between gap-2">
+      <span>PARAGUAY // VERANO // MADRUGADA DE REYES</span>
+      <span id="local-clock">HORA ACTUAL: --:--:--</span>
+    </div>
+  </footer>
+
+  <script>
+    // Countdown to next January 6 at 01:00:00
+    function updateCountdown() {
+      const now = new Date();
+      let targetYear = now.getFullYear();
+      let target = new Date(targetYear, 0, 6, 1, 0, 0); // Jan 6, 01:00:00
+
+      if (now >= target) {
+        target = new Date(targetYear + 1, 0, 6, 1, 0, 0);
+      }
+
+      const diff = target - now;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+
+      const timeStr = now.toLocaleTimeString('es-PY', { hour12: false });
+      document.getElementById('local-clock').textContent = `HORA ACTUAL: ${timeStr}`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Interactive checklist counter
+    const checkboxes = document.querySelectorAll('.checklist-box');
+    const progressBadge = document.getElementById('progress-badge');
+
+    function updateChecklist() {
+      const checked = document.querySelectorAll('.checklist-box:checked').length;
+      progressBadge.textContent = `${checked} / ${checkboxes.length} LISTO`;
+      if (checked === checkboxes.length) {
+        progressBadge.classList.remove('bg-asphalt', 'text-hazard');
+        progressBadge.classList.add('bg-pyred', 'text-concrete');
+        progressBadge.textContent = '5 / 5 // ¡A SALIR!';
+      } else {
+        progressBadge.classList.add('bg-asphalt', 'text-hazard');
+        progressBadge.classList.remove('bg-pyred', 'text-concrete');
+      }
+    }
+
+    checkboxes.forEach((box) => box.addEventListener('change', updateChecklist));
+  </script>
+</body>
+</html>
