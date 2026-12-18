@@ -1,24 +1,30 @@
-const progressCircle = document.querySelector('.autoplay-progress svg');
-const progressContent = document.querySelector('.autoplay-progress span');
-var swiper = new Swiper('.inciarSlider', {
-    spaceBetween: 30,
-    centeredSlides: true,
-    autoplay: {
-        delay: 2500,
-        disableOnInteraction: false,
+const progressCircle = document.querySelector('.inciarSlider .autoplay-progress svg');
+const progressContent = document.querySelector('.inciarSlider .autoplay-progress span');
+
+new Swiper('.inciarSlider', {
+  spaceBetween: 0,
+  centeredSlides: true,
+  loop: true,
+  autoplay: {
+    delay: 3500,
+    disableOnInteraction: false,
+  },
+  pagination: {
+    el: '.inciarSlider .swiper-pagination',
+    clickable: true,
+  },
+  navigation: {
+    nextEl: '.inciarSlider .swiper-button-next',
+    prevEl: '.inciarSlider .swiper-button-prev',
+  },
+  on: {
+    autoplayTimeLeft(_s, time, progress) {
+      if (progressCircle) {
+        progressCircle.style.setProperty('--progress', 1 - progress);
+      }
+      if (progressContent) {
+        progressContent.textContent = `${Math.ceil(time / 1000)}s`;
+      }
     },
-    pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-    },
-    navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-    },
-    on: {
-        autoplayTimeLeft(s, time, progress) {
-            progressCircle.style.setProperty('--progress', 1 - progress);
-            progressContent.textContent = `${Math.ceil(time / 1000)}s`;
-        },
-    },
+  },
 });

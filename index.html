@@ -1,54 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" class="scroll-smooth">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>E-Commerce Guayaki</title>
-  <script type="module" src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./js/script.js" type="module"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" />
-  <script src="./js/iniciarSlider.js" type="module"></script>
-  <script src="./js/productosDestacados.js" type="module"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('guayaki-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+
+  <!-- SwiperJS v11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+  <!-- App Scripts -->
+  <script src="./js/iniciarSlider.js" type="module"></script>
+  <script src="./js/productosDestacados.js" type="module"></script>
+  <script src="./js/script.js" type="module"></script>
 
   <style>
+    :root {
+      --swiper-theme-color: #10b981;
+      --swiper-navigation-color: #10b981;
+      --swiper-pagination-color: #10b981;
+    }
+
     html,
     body {
       position: relative;
-      height: 100%;
+      min-height: 100%;
     }
 
     body {
-      background: #000;
-      font-family:
-        Helvetica Neue,
-        Helvetica,
-        Arial,
-        sans-serif;
-      font-size: 14px;
-      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       margin: 0;
       padding: 0;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .swiper {
+    h1, h2, h3, .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Hero Slider */
+    .inciarSlider {
       width: 100%;
-      height: 100%;
+      height: clamp(260px, 52vw, 560px);
     }
 
-    .swiper-slide {
-      text-align: center;
-      font-size: 18px;
-      background: #444;
+    .inciarSlider .swiper-slide {
       display: flex;
       justify-content: center;
       align-items: center;
+      background: #0f172a;
     }
 
-    .swiper-slide img {
+    .inciarSlider .swiper-slide img {
       display: block;
       width: 100%;
       height: 100%;
@@ -65,57 +115,164 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: bold;
-      color: var(--swiper-theme-color);
+      font-weight: 700;
+      font-size: 12px;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      border-radius: 9999px;
     }
 
     .autoplay-progress svg {
       --progress: 0;
       position: absolute;
       left: 0;
-      top: 0px;
+      top: 0;
       z-index: 10;
       width: 100%;
       height: 100%;
-      stroke-width: 4px;
+      stroke-width: 3.5px;
       stroke: var(--swiper-theme-color);
       fill: none;
       stroke-dashoffset: calc(125.6px * (1 - var(--progress)));
       stroke-dasharray: 125.6;
       transform: rotate(-90deg);
     }
+
+    /* Featured Products Coverflow Swiper */
+    .mySwiper {
+      width: 100%;
+      padding-top: 24px;
+      padding-bottom: 52px;
+    }
+
+    .mySwiper .swiper-slide {
+      width: 240px;
+      height: 300px;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.25rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .dark .mySwiper .swiper-slide {
+      background: #1e293b;
+      border-color: rgba(148, 163, 184, 0.16);
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .mySwiper .swiper-slide .slide-img-stage {
+      width: 100%;
+      height: 200px;
+      background: #ffffff;
+      border-radius: 0.875rem;
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mySwiper .swiper-slide img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .mySwiper .swiper-pagination-bullet {
+      background: #94a3b8;
+      opacity: 0.6;
+    }
+
+    .mySwiper .swiper-pagination-bullet-active {
+      background: #10b981;
+      opacity: 1;
+    }
   </style>
 </head>
 
-<body>
-  <nav>
-    <div>
-      <img src="./logo.png" alt="Logo">
-    </div>
-    <div>
-      <a href="./categorias.html">Categorias</a>
-      <a href="./lista-bodas.html">Lista de bodas</a>
-      <a href="./contacto.html">Contacto</a>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 shrink-0 group">
+        <img src="./logo.png" alt="Logo E-Commerce Guayaki" class="h-10 w-auto object-contain rounded-lg">
+        <span class="font-display font-bold text-lg tracking-tight hidden sm:inline group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">
+          Guayakí
+        </span>
+      </a>
+
+      <div class="flex items-center gap-5 sm:gap-7 text-sm font-medium">
+        <a href="#categorias" class="text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-500 transition-colors">Categorias</a>
+        <a href="#lista-bodas" class="text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-500 transition-colors hidden sm:inline">Lista de bodas</a>
+        <a href="#contacto" class="text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-500 transition-colors">Contacto</a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Theme Toggle -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Cambiar tema claro u oscuro"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Cart Button -->
+        <button
+          id="open-cart-btn"
+          type="button"
+          aria-label="Abrir carrito de compras"
+          class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-white text-brand-700">
+            0
+          </span>
+        </button>
+      </div>
     </div>
   </nav>
-  <header>
+
+  <!-- Hero Slider -->
+  <header class="relative">
     <div class="swiper inciarSlider">
       <div class="swiper-wrapper">
         <div class="swiper-slide banner-1">
-          <img src="./assets/banner-1.webp" alt="Se presenta como Banner">
+          <img src="./assets/banner-1.webp" alt="Promoción destacada Guayakí 1">
         </div>
         <div class="swiper-slide banner-2">
-          <img src="./assets/banner-2.webp" alt="Se presenta como Banner">
+          <img src="./assets/banner-2.webp" alt="Promoción destacada Guayakí 2">
         </div>
         <div class="swiper-slide banner-3">
-          <img src="./assets/banner-3.webp" alt="Se presenta como Banner">
+          <img src="./assets/banner-3.webp" alt="Promoción destacada Guayakí 3">
         </div>
         <div class="swiper-slide banner-4">
-          <img src="./assets/banner-4.webp" alt="Se presenta como Banner">
+          <img src="./assets/banner-4.webp" alt="Promoción destacada Guayakí 4">
         </div>
       </div>
-      <div class="swiper-button-next"></div>
-      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next !text-white drop-shadow"></div>
+      <div class="swiper-button-prev !text-white drop-shadow"></div>
       <div class="swiper-pagination"></div>
       <div class="autoplay-progress">
         <svg viewBox="0 0 48 48">
@@ -125,90 +282,271 @@
       </div>
     </div>
   </header>
-  <main>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    <!-- Productos Destacados (Swiper Coverflow) -->
     <section class="productos-destacados">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-500">Selección especial</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Productos Destacados</h2>
+        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Deslizá para explorar lo más buscado de la semana</p>
+      </div>
 
       <div class="swiper mySwiper">
         <div class="swiper-wrapper">
           <div class="swiper-slide">
-            <img src="https://fakestoreapi.com/img/51eg55uWmdL._AC_UX679_t.png" />
+            <div class="slide-img-stage">
+              <img src="https://fakestoreapi.com/img/51eg55uWmdL._AC_UX679_t.png" alt="Chaqueta deportiva mujer" />
+            </div>
+            <span class="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">Moda Femenina</span>
           </div>
           <div class="swiper-slide">
-            <img src="https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png" />
+            <div class="slide-img-stage">
+              <img src="https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png" alt="Mochila Fjallraven" />
+            </div>
+            <span class="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">Mochila Urbana</span>
           </div>
           <div class="swiper-slide">
-            <img src="https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_t.png" />
+            <div class="slide-img-stage">
+              <img src="https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_t.png" alt="Remera casual hombre" />
+            </div>
+            <span class="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">Casual Hombre</span>
           </div>
           <div class="swiper-slide">
-            <img src="https://fakestoreapi.com/img/61sbMiUnoGL._AC_UL640_QL65_ML3_t.png" />
+            <div class="slide-img-stage">
+              <img src="https://fakestoreapi.com/img/61sbMiUnoGL._AC_UL640_QL65_ML3_t.png" alt="Pulsera plata" />
+            </div>
+            <span class="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">Joyería Fina</span>
           </div>
           <div class="swiper-slide">
-            <img src="https://fakestoreapi.com/img/71YAIFU48IL._AC_UL640_QL65_ML3_t.png" />
+            <div class="slide-img-stage">
+              <img src="https://fakestoreapi.com/img/71YAIFU48IL._AC_UL640_QL65_ML3_t.png" alt="Anillo compromiso" />
+            </div>
+            <span class="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">Lista de Bodas</span>
           </div>
           <div class="swiper-slide">
-            <img src="https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_t.png" />
+            <div class="slide-img-stage">
+              <img src="https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_t.png" alt="Disco externo WD" />
+            </div>
+            <span class="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">Almacenamiento</span>
           </div>
           <div class="swiper-slide">
-            <img src="https://fakestoreapi.com/img/61mtL65D4cL._AC_SX679_t.png" />
+            <div class="slide-img-stage">
+              <img src="https://fakestoreapi.com/img/61mtL65D4cL._AC_SX679_t.png" alt="Disco duro Gaming" />
+            </div>
+            <span class="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">Gaming &amp; SSD</span>
           </div>
           <div class="swiper-slide">
-            <img src="https://fakestoreapi.com/img/71kWymZ+c+L._AC_SX679_t.png" />
+            <div class="slide-img-stage">
+              <img src="https://fakestoreapi.com/img/71kWymZ+c+L._AC_SX679_t.png" alt="SSD Silicon Power" />
+            </div>
+            <span class="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">Hardware</span>
           </div>
           <div class="swiper-slide">
-            <img src="http://fakestoreapi.com/img/61U7T1koQqL._AC_SX679_t.png" />
+            <div class="slide-img-stage">
+              <img src="https://fakestoreapi.com/img/61U7T1koQqL._AC_SX679_t.png" alt="SSD SanDisk" />
+            </div>
+            <span class="mt-3 text-xs font-semibold text-slate-700 dark:text-slate-200 line-clamp-1">Informática</span>
           </div>
         </div>
         <div class="swiper-pagination"></div>
       </div>
+    </section>
 
+    <!-- Catálogo General -->
+    <section id="categorias">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-500">Catálogo completo</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Todos los Productos</h2>
+        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Envíos a todo el país en 24/48 hs</p>
+      </div>
+      <div class="productos grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Cargado dinámicamente desde js/script.js -->
+      </div>
     </section>
-    <section class="productos">
 
+    <!-- Informática / Electrónica -->
+    <section id="informatica">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-500">Tecnología</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Informática y Electrónica</h2>
+        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Monitores, almacenamiento y hardware</p>
+      </div>
+      <div class="productos-electronica grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Añadir productos de tipo informática/electrónica -->
+      </div>
     </section>
-    <section>
-      <!-- Añadir productos de tipo informática/electrónica -->      
+
+    <!-- Vestimenta / Zapatos -->
+    <section id="lista-bodas">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-500">Estilo &amp; Temporada</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Vestimenta y Accesorios</h2>
+        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Indumentaria seleccionada para cada ocasión</p>
+      </div>
+      <div class="productos-vestimenta grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Añadir productos de tipo vestimenta/zapatos -->
+      </div>
     </section>
-    <section>
-      <!-- Añadir productos de tipo vestimenta/zapatos -->
-    </section>
-    <section>
-      <h3>Blog</h3>
-      <div>
-        <article>
-          <img src="" alt="Se presenta como Banner">
-          <time datetime="">28 MARZO 2027</time>
-          <h3>Bristol Express: La nueva forma de comprar</h3>
-          <p>Nace Bristol Express en alianza con Superseis y Stock. Un plan de 40 nuevos locales, 600 empleos y toda la
-            tecnología en cuotas sin entrega inicial, ahora más cerca de vos para que ahorres tiempo al hacer tus
-            compras.</p>
+
+    <!-- Blog -->
+    <section class="blog-section">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-500">Novedades</span>
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">Blog</h3>
+        </div>
+      </div>
+
+      <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <img src="./assets/banner-1.webp" alt="Bristol Express: La nueva forma de comprar" class="w-full h-48 object-cover">
+          <div class="p-5 flex-1 flex flex-col gap-2">
+            <time datetime="2027-03-28" class="text-xs font-semibold text-brand-600 dark:text-brand-500">28 MARZO 2027</time>
+            <h3 class="text-lg font-bold leading-snug">Bristol Express: La nueva forma de comprar</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Nace Bristol Express en alianza con Superseis y Stock. Un plan de 40 nuevos locales, 600 empleos y toda la
+              tecnología en cuotas sin entrega inicial, ahora más cerca de vos para que ahorres tiempo al hacer tus
+              compras.
+            </p>
+          </div>
         </article>
-        <article>
-          <img src="" alt="Se presenta como Banner">
-          <time datetime="">28 MARZO 2027</time>
-          <h3>Bristol Express: La nueva forma de comprar</h3>
-          <p>Nace Bristol Express en alianza con Superseis y Stock. Un plan de 40 nuevos locales, 600 empleos y toda la
-            tecnología en cuotas sin entrega inicial, ahora más cerca de vos para que ahorres tiempo al hacer tus
-            compras.</p>
+
+        <article class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <img src="./assets/banner-2.webp" alt="Guía para armar tu setup de trabajo en casa" class="w-full h-48 object-cover">
+          <div class="p-5 flex-1 flex flex-col gap-2">
+            <time datetime="2027-03-21" class="text-xs font-semibold text-brand-600 dark:text-brand-500">21 MARZO 2027</time>
+            <h3 class="text-lg font-bold leading-snug">Guía para armar tu setup de trabajo en casa</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Descubrí cómo elegir monitores ultrawide, discos SSD NVMe y periféricos ergonómicos para multiplicar tu
+              productividad sin descuidar tu presupuesto.
+            </p>
+          </div>
         </article>
-        <article>
-          <img src="" alt="Se presenta como Banner">
-          <time datetime="">28 MARZO 2027</time>
-          <h3>Bristol Express: La nueva forma de comprar</h3>
-          <p>Nace Bristol Express en alianza con Superseis y Stock. Un plan de 40 nuevos locales, 600 empleos y toda la
-            tecnología en cuotas sin entrega inicial, ahora más cerca de vos para que ahorres tiempo al hacer tus
-            compras.</p>
+
+        <article class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <img src="./assets/banner-3.webp" alt="Tendencias de moda urbana otoño-invierno" class="w-full h-48 object-cover">
+          <div class="p-5 flex-1 flex flex-col gap-2">
+            <time datetime="2027-03-14" class="text-xs font-semibold text-brand-600 dark:text-brand-500">14 MARZO 2027</time>
+            <h3 class="text-lg font-bold leading-snug">Tendencias de moda urbana otoño-invierno</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Abrigos ligeros, tejidos respirables y mochilas funcionales pensadas para acompañarte del trabajo al fin de
+              semana con total comodidad.
+            </p>
+          </div>
         </article>
       </div>
-      <div class="text-center">
-        <button>
+
+      <div class="text-center mt-8">
+        <button
+          id="load-more-blog"
+          type="button"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-brand-600 dark:hover:border-brand-500 text-sm font-semibold transition-colors"
+        >
           Cargar más publicaciones
         </button>
       </div>
     </section>
   </main>
-  <footer>
 
+  <!-- Footer -->
+  <footer id="contacto" class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <img src="./logo.png" alt="Logo Guayakí" class="h-8 w-auto rounded">
+          <span class="font-display font-bold text-lg">E-Commerce Guayakí</span>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Tecnología, moda y accesorios seleccionados con envíos rápidos en todo Paraguay.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-display font-semibold mb-3">Secciones</h4>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <li><a href="#categorias" class="hover:text-brand-600 dark:hover:text-brand-500">Catálogo general</a></li>
+          <li><a href="#informatica" class="hover:text-brand-600 dark:hover:text-brand-500">Informática y Electrónica</a></li>
+          <li><a href="#lista-bodas" class="hover:text-brand-600 dark:hover:text-brand-500">Vestimenta y Accesorios</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display font-semibold mb-3">Atención al cliente</h4>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <li>Lun a Vie: 08:00 a 18:00 hs</li>
+          <li>Sábados: 08:30 a 13:00 hs</li>
+          <li>Asunción, Paraguay</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display font-semibold mb-3">Contacto</h4>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-2">hola@guayaki.com.py</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400">+595 21 555 0199</p>
+      </div>
+    </div>
+    <div class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+      &copy; 2026 E-Commerce Guayakí. Todos los derechos reservados.
+    </div>
   </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200"></div>
+  <aside
+    id="cart-drawer"
+    aria-label="Carrito de compras"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <h2 class="font-display text-xl font-bold">Tu Carrito</h2>
+      <button
+        id="close-cart-btn"
+        type="button"
+        aria-label="Cerrar carrito"
+        class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Items del carrito -->
+    </div>
+
+    <div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-4">
+      <div class="flex items-center justify-between text-base font-semibold">
+        <span>Total</span>
+        <span id="cart-total" class="text-xl font-bold text-brand-600 dark:text-brand-500">Gs. 0</span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button
+          id="clear-cart-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+        >
+          Vaciar
+        </button>
+        <button
+          id="checkout-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors"
+        >
+          Finalizar compra
+        </button>
+      </div>
+    </div>
+  </aside>
 </body>
 
 </html>
